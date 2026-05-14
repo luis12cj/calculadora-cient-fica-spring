@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Calculadora Científica</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="container text-center mt-5">
+    <h1>Calculadora Científica</h1>
+    <div class="card mx-auto" style="max-width: 400px;">
+        <div class="card-body">
+            <div class="mb-3">
+                <input type="text" class="form-control fs-2" id="display" value="0" readonly style="text-align: right; background-color: gray; color: white;">
+            </div>
+
+            <!-- Fila 7, 8, 9, + -->
+            <div class="row mb-2">
+                <div class="col"><button type="button" class="btn btn-outline-primary w-100 fs-2" onclick="setDigito('7')">7</button></div>
+                <div class="col"><button type="button" class="btn btn-outline-primary w-100 fs-2" onclick="setDigito('8')">8</button></div>
+                <div class="col"><button type="button" class="btn btn-outline-primary w-100 fs-2" onclick="setDigito('9')">9</button></div>
+                <div class="col"><button type="button" class="btn btn-outline-success w-100 fs-2" onclick="setOperador('+')">+</button></div>
+            </div>
+
+            <!-- Fila 4, 5, 6, - -->
+            <div class="row mb-2">
+                <div class="col"><button type="button" class="btn btn-outline-primary w-100 fs-2" onclick="setDigito('4')">4</button></div>
+                <div class="col"><button type="button" class="btn btn-outline-primary w-100 fs-2" onclick="setDigito('5')">5</button></div>
+                <div class="col"><button type="button" class="btn btn-outline-primary w-100 fs-2" onclick="setDigito('6')">6</button></div>
+                <div class="col"><button type="button" class="btn btn-outline-success w-100 fs-2" onclick="setOperador('-')">-</button></div>
+            </div>
+
+            <!-- Fila 1, 2, 3, X -->
+            <div class="row mb-2">
+                <div class="col"><button type="button" class="btn btn-outline-primary w-100 fs-2" onclick="setDigito('1')">1</button></div>
+                <div class="col"><button type="button" class="btn btn-outline-primary w-100 fs-2" onclick="setDigito('2')">2</button></div>
+                <div class="col"><button type="button" class="btn btn-outline-primary w-100 fs-2" onclick="setDigito('3')">3</button></div>
+                <div class="col"><button type="button" class="btn btn-outline-success w-100 fs-2" onclick="setOperador('*')">X</button></div>
+            </div>
+
+            <!-- Fila 0, ., =, / -->
+            <div class="row mb-2">
+                <div class="col"><button type="button" class="btn btn-outline-primary w-100 fs-2" onclick="setDigito('0')">0</button></div>
+                <div class="col"><button type="button" class="btn btn-outline-primary w-100 fs-2" onclick="setDigito('.')">.</button></div>
+                <div class="col"><button type="button" class="btn btn-outline-secondary w-100 fs-2" onclick="obtenerResultado()">=</button></div>
+                <div class="col"><button type="button" class="btn btn-outline-success w-100 fs-2" onclick="setOperador('/')">/</button></div>
+            </div>
+
+            <!-- Fila C, Raíz, Log, Potencia -->
+            <div class="row mb-2">
+                <div class="col"><button type="button" class="btn btn-outline-danger w-100 fs-2" onclick="borrar()">C</button></div>
+                <div class="col"><button type="button" class="btn btn-outline-info w-100 fs-2" onclick="raiz()">√</button></div>
+                <div class="col"><button type="button" class="btn btn-outline-info w-100 fs-2" onclick="logaritmo()">Log</button></div>
+                <div class="col"><button type="button" class="btn btn-outline-info w-100 fs-2" onclick="setOperador('**')">X<sup>Y</sup></button></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+<script th:src="@{/js/calculadora.js}"></script>
+</body>
+</html>
